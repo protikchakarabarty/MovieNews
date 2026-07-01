@@ -1,0 +1,188 @@
+.ott-page {
+  padding-top: 64px;
+  min-height: 100vh;
+}
+
+.ott-platform-filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+
+.ott-filter-btn {
+  background: var(--btn-secondary-bg);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  padding: 8px 20px;
+  border-radius: 20px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ott-filter-btn:hover {
+  background: var(--btn-secondary-hover);
+  color: var(--text-primary);
+}
+
+.ott-filter-btn.active {
+  background: var(--live-badge-bg);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.ott-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.ott-platform-section {
+  background: var(--bg-card);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.ott-platform-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-left: 4px solid;
+  background: var(--bg-card);
+}
+
+.ott-platform-name {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.ott-platform-count {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.ott-content-block {
+  padding: 0 24px 24px;
+}
+
+.ott-content-type {
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin: 20px 0 16px;
+}
+
+.ott-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 16px;
+}
+
+.ott-loading {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.ott-platform-skeleton {
+  background: var(--bg-card);
+  border-radius: var(--radius-xl);
+  padding: 24px;
+}
+
+.ott-grid-skeleton {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.ott-card-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.skeleton-poster {
+  aspect-ratio: 2/3;
+  border-radius: var(--radius-lg);
+  background: var(--btn-secondary-bg);
+  position: relative;
+  overflow: hidden;
+}
+
+.skeleton-poster::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.04), transparent);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.5s infinite;
+}
+
+/* Modal */
+.ott-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: var(--overlay-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  animation: modal-fade-in 0.3s ease;
+}
+
+.ott-modal-content {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  aspect-ratio: 16/9;
+  animation: modal-scale-in 0.3s ease;
+}
+
+.ott-modal-iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: var(--radius-lg);
+}
+
+.ott-modal-close {
+  position: absolute;
+  top: -40px;
+  right: 0;
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+
+.ott-modal-close:hover {
+  opacity: 1;
+}
+
+@keyframes modal-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modal-scale-in {
+  from { transform: scale(0.9); }
+  to { transform: scale(1); }
+}
+
+@media (max-width: 640px) {
+  .ott-grid {
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 12px;
+  }
+}

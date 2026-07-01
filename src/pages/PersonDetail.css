@@ -1,0 +1,332 @@
+.person-detail-page {
+  padding-top: 64px;
+  min-height: 100vh;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-left: 24px;
+  padding-right: 24px;
+  padding-bottom: 48px;
+}
+
+.person-detail-header {
+  display: flex;
+  gap: 32px;
+  padding: 40px 0;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 32px;
+}
+
+.person-detail-image {
+  flex-shrink: 0;
+}
+
+.person-detail-image img,
+.person-detail-image .safe-image {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--border);
+}
+
+.person-detail-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.person-detail-name {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin: 0 0 8px;
+}
+
+.person-detail-department {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  background: var(--live-badge-bg);
+  padding: 4px 14px;
+  border-radius: 20px;
+  margin-bottom: 16px;
+  align-self: flex-start;
+}
+
+.person-detail-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.person-detail-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.person-detail-stat-label {
+  font-size: 10px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+.person-detail-stat-value {
+  font-size: 14px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.person-detail-age {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.person-detail-section {
+  margin-bottom: 40px;
+}
+
+.person-detail-section-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.person-detail-bio {
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0;
+  max-height: 300px;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+.person-detail-bio::-webkit-scrollbar {
+  width: 4px;
+}
+
+.person-detail-bio::-webkit-scrollbar-thumb {
+  background: var(--glass-bg);
+  border-radius: 2px;
+}
+
+/* Known For grid */
+.person-known-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+.person-known-card {
+  text-decoration: none;
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  transition: all 0.3s ease;
+}
+
+.person-known-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--accent-glow);
+}
+
+.person-known-poster {
+  aspect-ratio: 2/3;
+  overflow: hidden;
+}
+
+.person-known-poster img,
+.person-known-poster .safe-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.person-known-info {
+  padding: 10px;
+}
+
+.person-known-title {
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 600;
+  margin: 0 0 4px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.person-known-type {
+  font-size: 9px;
+  color: var(--accent);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.person-known-character,
+.person-known-job {
+  display: block;
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-top: 2px;
+  font-style: italic;
+}
+
+/* Credits tabs */
+.person-credit-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.person-credit-tab {
+  background: var(--btn-secondary-bg);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  padding: 8px 20px;
+  border-radius: 20px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.person-credit-tab:hover {
+  background: var(--btn-secondary-hover);
+  color: var(--text-primary);
+}
+
+.person-credit-tab.active {
+  background: var(--live-badge-bg);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.person-credit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+.person-credit-card {
+  text-decoration: none;
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  transition: all 0.3s ease;
+}
+
+.person-credit-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--accent-glow);
+}
+
+.person-credit-poster {
+  position: relative;
+  aspect-ratio: 2/3;
+  overflow: hidden;
+}
+
+.person-credit-poster img,
+.person-credit-poster .safe-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.person-credit-rating {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  background: var(--overlay-bg);
+  color: #f5c518;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  font-weight: 700;
+  backdrop-filter: blur(4px);
+}
+
+.person-credit-body {
+  padding: 10px;
+}
+
+.person-credit-title {
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 600;
+  margin: 0 0 4px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.person-credit-type {
+  font-size: 9px;
+  color: var(--accent);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.person-credit-date {
+  display: block;
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.person-credit-role {
+  display: block;
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-top: 2px;
+  font-style: italic;
+}
+
+@media (max-width: 768px) {
+  .person-detail-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .person-detail-department {
+    align-self: center;
+  }
+
+  .person-detail-image img,
+  .person-detail-image .safe-image {
+    width: 160px;
+    height: 160px;
+  }
+
+  .person-detail-stats {
+    justify-content: center;
+  }
+
+  .person-known-grid {
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  }
+
+  .person-credit-grid {
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  }
+}

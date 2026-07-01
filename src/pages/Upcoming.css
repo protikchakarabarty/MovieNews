@@ -1,0 +1,423 @@
+.upcoming-page {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 104px 40px 48px;
+  animation: fadeInUp 0.5s ease;
+}
+
+.upcoming-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.upcoming-title {
+  font-size: clamp(22px, 3.5vw, 36px);
+  font-weight: 800;
+  color: var(--text-primary);
+  margin: 0 0 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.upcoming-title svg {
+  color: var(--accent);
+}
+
+.upcoming-subtitle {
+  color: var(--text-muted);
+  font-size: 14px;
+  margin: 0;
+}
+
+.upcoming-header .live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--live-badge-bg);
+  color: var(--accent);
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-top: 12px;
+}
+
+.live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.upcoming-filters {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+
+.upcoming-industry-filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.upcoming-filter-btn {
+  background: var(--btn-secondary-bg);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  padding: 6px 18px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.upcoming-filter-btn:hover {
+  color: var(--text-primary);
+  background: var(--btn-secondary-hover);
+}
+
+.upcoming-filter-btn.active {
+  background: var(--accent-glow);
+  color: var(--accent);
+  border-color: var(--accent-glow);
+}
+
+.upcoming-count {
+  color: var(--text-muted);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.upcoming-month-section {
+  margin-bottom: 40px;
+}
+
+.upcoming-month-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.upcoming-month-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.upcoming-month-badge {
+  background: var(--accent);
+  color: var(--text-primary);
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 2px 10px;
+  border-radius: var(--radius-lg);
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.upcoming-month-count {
+  color: var(--text-muted);
+  font-size: 12px;
+  padding: 2px 10px;
+  background: var(--btn-secondary-bg);
+  border-radius: var(--radius-md);
+}
+
+.upcoming-month-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.upcoming-movie-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.upcoming-movie-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--accent-glow);
+}
+
+.upcoming-movie-poster {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+}
+
+.upcoming-movie-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 50%, rgba(0, 0, 0, 0.8));
+  display: flex;
+  align-items: flex-end;
+  padding: 12px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.upcoming-movie-card:hover .upcoming-movie-overlay {
+  opacity: 1;
+}
+
+.upcoming-movie-countdown {
+  background: rgba(229, 9, 20, 0.9);
+  color: var(--text-primary);
+  padding: 4px 12px;
+  border-radius: var(--radius-md);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.upcoming-movie-info {
+  padding: 14px;
+}
+
+.upcoming-movie-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 6px;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.upcoming-movie-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+
+.upcoming-movie-date {
+  color: var(--text-muted);
+}
+
+.upcoming-movie-industry {
+  font-weight: 600;
+}
+
+.upcoming-movie-type-tag {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.type-movie {
+  background: var(--accent-glow);
+  color: var(--accent);
+}
+
+.type-series {
+  background: rgba(156, 39, 176, 0.15);
+  color: #ce93d8;
+}
+
+.upcoming-movie-days {
+  display: inline-block;
+  color: #4caf50;
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.upcoming-movie-genres {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.upcoming-movie-genre {
+  background: var(--btn-secondary-bg);
+  color: var(--text-muted);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 10px;
+}
+
+.upcoming-empty {
+  text-align: center;
+  padding: 80px 20px;
+  color: var(--text-muted);
+}
+
+.upcoming-empty svg {
+  opacity: 0.3;
+  margin-bottom: 16px;
+}
+
+.upcoming-empty p {
+  font-size: 16px;
+  margin: 0;
+}
+
+.upcoming-trailer-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--overlay-bg);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 3;
+}
+
+.upcoming-movie-card:hover .upcoming-trailer-overlay {
+  opacity: 1;
+}
+
+.upcoming-trailer-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(229, 9, 20, 0.9);
+  color: var(--text-primary);
+  border: none;
+  padding: 8px 16px;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.upcoming-trailer-btn:hover {
+  background: var(--accent);
+  transform: scale(1.05);
+}
+
+.upcoming-no-trailer {
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.trailer-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--overlay-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 40px;
+  animation: fadeIn 0.2s ease;
+}
+
+.trailer-modal {
+  background: var(--bg-primary);
+  border-radius: var(--radius-xl);
+  padding: 24px;
+  max-width: 900px;
+  width: 100%;
+  position: relative;
+  animation: scaleIn 0.2s ease;
+}
+
+.trailer-modal-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: var(--glass-bg);
+  border: none;
+  color: var(--text-primary);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2;
+  transition: background 0.2s ease;
+}
+
+.trailer-modal-close:hover {
+  background: var(--glass-bg);
+}
+
+.trailer-modal-title {
+  color: var(--text-primary);
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 16px;
+  padding-right: 40px;
+}
+
+.trailer-modal-embed {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.trailer-modal-embed iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@media (max-width: 768px) {
+  .upcoming-page {
+    padding: 84px 20px 32px;
+  }
+
+  .upcoming-title {
+    font-size: 24px;
+  }
+
+  .upcoming-filters {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .upcoming-month-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+}

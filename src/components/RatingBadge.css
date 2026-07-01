@@ -1,0 +1,148 @@
+.rating-badge {
+  display: inline-flex;
+  flex-direction: column;
+  border-radius: 10px;
+  padding: 12px 16px;
+  min-width: 100px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.rating-badge::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.08;
+  transition: opacity 0.3s ease;
+}
+
+.rating-badge:hover::before {
+  opacity: 0.15;
+}
+
+.rating-badge:hover {
+  transform: translateY(-2px);
+}
+
+/* IMDb - Yellow/Black theme */
+.rating-imdb {
+  background: linear-gradient(135deg, rgba(245, 197, 24, 0.12) 0%, rgba(245, 197, 24, 0.04) 100%);
+  border: 1px solid rgba(245, 197, 24, 0.2);
+}
+
+.rating-imdb::before {
+  background: linear-gradient(135deg, #f5c518 0%, #d4a017 100%);
+}
+
+.rating-imdb .rating-badge-label {
+  color: #f5c518;
+}
+
+.rating-imdb .rating-badge-score {
+  color: #f5c518;
+}
+
+/* Rotten Tomatoes - Fresh (green) */
+.rating-rotten.fresh {
+  background: linear-gradient(135deg, rgba(76, 175, 80, 0.12) 0%, rgba(76, 175, 80, 0.04) 100%);
+  border: 1px solid rgba(76, 175, 80, 0.2);
+}
+
+.rating-rotten.fresh::before {
+  background: linear-gradient(135deg, #4caf50 0%, #388e3c 100%);
+}
+
+.rating-rotten.fresh .rating-badge-label {
+  color: #4caf50;
+}
+
+.rating-rotten.fresh .rating-badge-score {
+  color: #4caf50;
+}
+
+/* Rotten Tomatoes - Rotten (red) */
+.rating-rotten.rotten {
+  background: linear-gradient(135deg, rgba(229, 57, 53, 0.12) 0%, rgba(229, 57, 53, 0.04) 100%);
+  border: 1px solid rgba(229, 57, 53, 0.2);
+}
+
+.rating-rotten.rotten::before {
+  background: linear-gradient(135deg, #e53935 0%, #c62828 100%);
+}
+
+.rating-rotten.rotten .rating-badge-label {
+  color: #e53935;
+}
+
+.rating-rotten.rotten .rating-badge-score {
+  color: #e53935;
+}
+
+.rating-badge-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.rating-badge-icon-wrap {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+.rating-badge-label {
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  line-height: 1;
+}
+
+.rating-badge-score-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 1px;
+}
+
+.rating-badge-score {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.rating-badge-denom {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.4);
+  font-weight: 600;
+}
+
+/* Size variants */
+.rating-sm {
+  padding: 8px 12px;
+  min-width: 70px;
+}
+.rating-sm .rating-badge-icon-wrap { width: 14px; height: 14px; }
+.rating-sm .rating-badge-label { font-size: 8px; }
+.rating-sm .rating-badge-score { font-size: 18px; }
+
+.rating-lg {
+  padding: 16px 24px;
+  min-width: 140px;
+}
+.rating-lg .rating-badge-icon-wrap { width: 24px; height: 24px; }
+.rating-lg .rating-badge-label { font-size: 10px; letter-spacing: 1px; }
+.rating-lg .rating-badge-score { font-size: 32px; }
+.rating-lg .rating-badge-denom { font-size: 14px; }
+
+@media (max-width: 480px) {
+  .rating-badge {
+    min-width: 80px;
+    padding: 10px 14px;
+  }
+  .rating-badge-score { font-size: 20px; }
+  .rating-lg .rating-badge-score { font-size: 26px; }
+}

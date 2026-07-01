@@ -1,0 +1,34 @@
+.error-message-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  padding: 40px 20px;
+}
+
+.error-message-card {
+  text-align: center;
+  max-width: 400px;
+  background: var(--glass-bg);
+  border: 1px solid var(--live-badge-bg);
+  border-radius: var(--radius-xl);
+  padding: 40px 32px;
+}
+
+.error-icon {
+  margin-bottom: 16px;
+  opacity: 0.7;
+}
+
+.error-message-card h3 {
+  color: var(--text-primary);
+  font-size: 18px;
+  margin: 0 0 8px;
+}
+
+.error-message-card p {
+  color: var(--text-muted);
+  font-size: 14px;
+  margin: 0 0 20px;
+  line-height: 1.6;
+}

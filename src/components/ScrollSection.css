@@ -1,0 +1,76 @@
+.scroll-section {
+  position: relative;
+}
+
+.scroll-container {
+  display: flex;
+  overflow-x: auto;
+  gap: 16px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding-bottom: 8px;
+}
+
+.scroll-container::-webkit-scrollbar {
+  display: none;
+}
+
+.scroll-container > * {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+  width: 180px;
+}
+
+@media (max-width: 768px) {
+  .scroll-container > * {
+    width: 150px;
+  }
+
+  .scroll-container {
+    gap: 12px;
+  }
+}
+
+.scroll-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 48px;
+  border: none;
+  background: linear-gradient(180deg, #f5c518, #d4a800);
+  color: var(--bg-card);
+  cursor: pointer;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease, opacity 0.2s ease;
+  opacity: 0;
+  box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255,255,255,0.3);
+}
+
+.scroll-section:hover .scroll-arrow {
+  opacity: 1;
+}
+
+.scroll-arrow:hover {
+  background: linear-gradient(180deg, #ffd700, #e6b800);
+  box-shadow: 0 4px 12px rgba(245,197,24,0.4), inset 0 1px 0 rgba(255,255,255,0.3);
+  transform: translateY(-50%) scale(1.05);
+}
+
+.scroll-arrow:active {
+  box-shadow: inset 0 2px 4px var(--overlay-bg);
+  transform: translateY(-50%) scale(0.97);
+}
+
+.scroll-arrow-left {
+  left: 0;
+  border-radius: 0 6px 6px 0;
+}
+
+.scroll-arrow-right {
+  right: 0;
+  border-radius: 6px 0 0 6px;
+}

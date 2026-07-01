@@ -1,0 +1,289 @@
+.trailers-page {
+  padding-top: 64px;
+  min-height: 100vh;
+}
+
+.trailer-filters {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.trailer-filter-btn {
+  background: var(--btn-secondary-bg);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  padding: 9px 22px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.trailer-filter-btn:hover {
+  background: var(--btn-secondary-hover);
+  color: var(--text-primary);
+}
+
+.trailer-filter-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.trailer-count {
+  color: var(--text-muted);
+  font-size: 13px;
+  margin: 0 0 20px;
+}
+
+.trailer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 24px;
+}
+
+.trailer-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  cursor: pointer;
+}
+
+.trailer-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-glow);
+  border-color: var(--accent-glow);
+}
+
+.trailer-thumbnail {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+}
+
+.trailer-play-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.5) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s ease;
+}
+
+.trailer-card:hover .trailer-play-overlay {
+  background: var(--overlay-bg);
+}
+
+.trailer-play-btn {
+  color: var(--text-primary);
+  background: rgba(229, 9, 20, 0.9);
+  border-radius: 50%;
+  padding: 12px;
+  display: flex;
+  transition: all 0.3s ease;
+}
+
+.trailer-card:hover .trailer-play-btn {
+  transform: scale(1.15);
+  box-shadow: var(--shadow-glow);
+}
+
+.trailer-type-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--overlay-bg);
+  color: var(--text-primary);
+  padding: 4px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  font-weight: 600;
+  backdrop-filter: blur(4px);
+  border: 1px solid var(--border-light);
+}
+
+.trailer-industry-badge {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  background: rgba(229, 9, 20, 0.9);
+  color: var(--text-primary);
+  padding: 3px 10px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.trailer-content-badge {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  padding: 3px 10px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.badge-movie {
+  background: rgba(156, 39, 176, 0.9);
+  color: #ce93d8;
+}
+
+.badge-series {
+  background: rgba(33, 150, 243, 0.9);
+  color: #90caf9;
+}
+
+.badge-hollywood { background: rgba(229, 9, 20, 0.9); color: var(--text-primary); }
+.badge-bollywood { background: rgba(255, 152, 0, 0.9); color: var(--text-primary); }
+.badge-tamil { background: rgba(76, 175, 80, 0.9); color: var(--text-primary); }
+.badge-telugu { background: rgba(33, 150, 243, 0.9); color: var(--text-primary); }
+.badge-bengali { background: rgba(156, 39, 176, 0.9); color: #ce93d8; }
+.badge-malayalam { background: rgba(0, 188, 212, 0.9); color: var(--text-primary); }
+.badge-kannada { background: rgba(255, 152, 0, 0.9); color: var(--text-primary); }
+.badge-ott { background: rgba(156, 39, 176, 0.9); color: var(--text-primary); }
+.badge-tv-series { background: rgba(96, 125, 139, 0.9); color: var(--text-primary); }
+.badge-movie-news { background: rgba(158, 158, 158, 0.9); color: var(--text-primary); }
+.badge-other { background: rgba(158, 158, 158, 0.9); color: var(--text-primary); }
+
+.trailer-info {
+  padding: 18px;
+}
+
+.trailer-title {
+  color: var(--text-primary);
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.trailer-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.trailer-meta svg {
+  opacity: 0.5;
+  flex-shrink: 0;
+}
+
+.empty-icon {
+  color: var(--accent);
+  opacity: 0.3;
+  margin-bottom: 16px;
+}
+
+/* Modal */
+.trailer-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--overlay-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  padding: 40px;
+  animation: fadeIn 0.2s ease;
+}
+
+.trailer-modal {
+  background: var(--bg-primary);
+  border-radius: var(--radius-xl);
+  padding: 24px;
+  max-width: 960px;
+  width: 100%;
+  position: relative;
+  animation: scaleIn 0.2s ease;
+}
+
+.trailer-modal-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: var(--glass-bg);
+  border: none;
+  color: var(--text-primary);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2;
+  transition: background 0.2s ease;
+}
+
+.trailer-modal-close:hover {
+  background: var(--glass-bg);
+}
+
+.trailer-modal-title {
+  color: var(--text-primary);
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 16px;
+  padding-right: 40px;
+}
+
+.trailer-modal-embed {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.trailer-modal-embed iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@media (max-width: 768px) {
+  .trailer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .trailer-filters {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .trailer-modal-overlay {
+    padding: 20px;
+  }
+
+  .trailer-modal {
+    padding: 16px;
+  }
+}

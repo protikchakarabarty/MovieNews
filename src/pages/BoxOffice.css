@@ -1,0 +1,232 @@
+.boxoffice-page {
+  padding-top: 64px;
+  min-height: 100vh;
+}
+
+.bo-controls {
+  margin-bottom: 24px;
+}
+
+.bo-sort {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.bo-sort-label {
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.bo-sort-btn {
+  background: var(--btn-secondary-bg);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  padding: 7px 18px;
+  border-radius: 20px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.bo-sort-btn:hover {
+  background: var(--btn-secondary-hover);
+  color: var(--text-primary);
+}
+
+.bo-sort-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.bo-table {
+  background: var(--bg-card);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.bo-table-header {
+  display: grid;
+  grid-template-columns: 50px 60px 1fr 120px 120px 100px 100px 100px;
+  gap: 12px;
+  padding: 16px 20px;
+  background: var(--btn-secondary-bg);
+  border-bottom: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.bo-table-row {
+  display: grid;
+  grid-template-columns: 50px 60px 1fr 120px 120px 100px 100px 100px;
+  gap: 12px;
+  padding: 14px 20px;
+  align-items: center;
+  text-decoration: none;
+  border-bottom: 1px solid var(--border);
+  transition: all 0.2s ease;
+}
+
+.bo-table-row:hover {
+  background: var(--accent-glow);
+}
+
+.bo-table-row:last-child {
+  border-bottom: none;
+}
+
+.bo-table-row.bo-top {
+  background: linear-gradient(90deg, rgba(255, 215, 0, 0.04), transparent);
+}
+
+.bo-col-rank {
+  color: var(--text-primary);
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.bo-poster-img {
+  width: 40px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  display: block;
+}
+
+.bo-movie-title {
+  display: block;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.bo-movie-industry {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.bo-col-opening,
+.bo-col-worldwide,
+.bo-col-budget,
+.bo-col-profit {
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.bo-col-worldwide {
+  color: #f5c518;
+  font-weight: 700;
+}
+
+.bo-verdict {
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid;
+}
+
+.bo-table-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bo-skeleton-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 20px;
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+}
+
+.skeleton-poster-sm {
+  width: 40px;
+  height: 56px;
+  border-radius: var(--radius-sm);
+  background: var(--btn-secondary-bg);
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.skeleton-poster-sm::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.04), transparent);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.5s infinite;
+}
+
+.bo-live-tag {
+  display: inline-block;
+  background: var(--accent-glow);
+  color: var(--accent);
+  font-size: 9px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 4px;
+  margin-left: 6px;
+  vertical-align: middle;
+  letter-spacing: 0.5px;
+}
+
+.bo-crown, .bo-medal {
+  font-size: 20px;
+}
+
+.bo-count {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.page-header .live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--live-badge-bg);
+  color: var(--accent);
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-top: 8px;
+}
+
+@media (max-width: 1024px) {
+  .bo-table-header,
+  .bo-table-row {
+    grid-template-columns: 40px 50px 1fr 100px 100px;
+  }
+
+  .bo-col-opening,
+  .bo-col-budget,
+  .bo-col-profit {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .bo-table-header,
+  .bo-table-row {
+    grid-template-columns: 30px 40px 1fr 80px;
+  }
+
+  .bo-col-worldwide {
+    display: none;
+  }
+}
